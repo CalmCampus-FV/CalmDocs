@@ -1,0 +1,55 @@
+name: Build
+
+# Rebuilds every PDF from its source, checks the wording, and fails when a committed PDF
+# no longer has the same text as its source.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install WeasyPrint, poppler and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libpango-1.0-0 libpangoft2-1.0-0 libharfbuzz0b \
+            libharfbuzz-subset0 libffi8 shared-mime-info fontconfig fonts-liberation poppler-utils
+          pip install "weasyprint==$(cat WEASYPRINT_VERSION)"
+      - name: Build every document and check the wording
+        run: scripts/build-docs.sh "$RUNNER_TEMP/pdf"
+      - name: Committed PDFs have the same text as their source
+        run: |
+          status=0
+          for pdf in public/*.pdf "$RUNNER_TEMP"/pdf/*.pdf; do
+            name="$(basename "$pdf")"
+            for copy in "public/$name" "$RUNNER_TEMP/pdf/$name"; do
+              [ -f "$copy" ] || { echo "::error::$copy is missing"; status=1; continue 2; }
+            done
+            pdftotext -raw "public/$name" "$RUNNER_TEMP/committed.txt"
+            pdftotext -raw "$RUNNER_TEMP/pdf/$name" "$RUNNER_TEMP/built.txt"
+            if diff "$RUNNER_TEMP/committed.txt" "$RUNNER_TEMP/built.txt"; then
+              echo "$name: same text"
+            else
+              echo "::error::public/$name differs from its source: run scripts/build-docs.sh and commit the PDF"
+              status=1
+            fi
+          done
+          exit $status
+      - name: Fonts in the built PDFs
+        if: ${{ !cancelled() }}
+        run: for pdf in "$RUNNER_TEMP"/pdf/*.pdf; do pdffonts "$pdf"; done
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: pdfs
+          path: ${{ runner.temp }}/pdf/
+          retention-days: 14

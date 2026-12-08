@@ -1,0 +1,27 @@
+# AGENTS.md
+
+CalmDocs holds the generated PDFs of CalmCampus and serves them at docs.calmcampus.app from its own Vercel project. Read [README.md](README.md) for the layout, the build, and how to add a document or make a new version.
+
+- Never edit a PDF in `public/`: change `docs/<name>/`, run `scripts/build-docs.sh`, look at every page, and commit the PDF with its source. Vercel does not build PDFs.
+- The address of a document (`/<name>.pdf`) never changes. A new version replaces the file.
+- `archive/` is never served and never linked. Version 1.0 of the dossier is superseded.
+- The research behind the dossier (`research/index.csv`, `NOTES.md`, `research_log.md`) lives in CalmWeb. Refer to it, don't copy it. Every claim, number and citation in the dossier must trace to a row in that `index.csv`.
+- Index pages: plain HTML and `public/assets/docs.css`. No JavaScript, no `<style>` or `style=""`, nothing from third parties, no trackers or analytics. Change English, French and Dutch together, in natural, plain language.
+
+## Wording rules
+
+For every public string: the index pages, the PDFs and the README.
+
+- CalmCampus is a student prototype with no pilot (none done or planned), no results, no partnerships and no customers.
+- Never say it detects, diagnoses, spots, predicts or prevents anything, and never use "early" about the app. Never say it helps people seek help.
+- The app is designed to read phone data such as sleep, steps and screen time, processed on the phone. This is planned: word it conditionally. Never add "no location" or "we won't read" lines.
+- Always show the disclaimer.
+- No em dashes or en dashes: use commas, colons, hyphens or "to".
+- Findings and titles of cited studies may keep the studies' own wording.
+- Names: Florian Braùn (with the ù) and Hélène David.
+
+`scripts/check-wording.py` enforces part of this. Add a phrase to `scripts/wording-allowlist.txt` only when it is a study's finding or title, or says what CalmCampus does not do, and give the reason. Read the hits it only reports.
+
+## Branches
+
+Work on a branch and open the pull request into `main`. Don't add Co-Authored-By lines to commits.

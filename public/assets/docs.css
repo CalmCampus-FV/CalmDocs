@@ -1,0 +1,121 @@
+/* docs.calmcampus.app index pages. Colours and fonts are those of calmcampus.app (CalmWeb, src/styles/tokens.css). */
+@font-face {
+  font-family: "Caprasimo";
+  font-display: swap;
+  src: url("/assets/fonts/caprasimo-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Figtree";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/assets/fonts/figtree-latin.woff2") format("woff2");
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f5ead8;
+  color: #201e1d;
+  font: 17px/1.6 "Figtree", system-ui, Arial, sans-serif;
+}
+header,
+main,
+footer {
+  width: 100%;
+  max-width: 848px;
+  margin: 0 auto;
+  padding: 24px;
+}
+header,
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+header {
+  justify-content: space-between;
+}
+ul {
+  list-style: none;
+}
+img {
+  display: block;
+}
+a {
+  color: #8c491a;
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: #643312;
+}
+nav a {
+  display: block;
+  padding: 6px 0;
+}
+nav a[aria-current] {
+  color: #201e1d;
+  font-weight: 700;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 2px solid #8c491a;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+main {
+  flex: 1;
+}
+h1,
+h2,
+.button {
+  font-family: "Caprasimo", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+h1 {
+  font-size: clamp(32px, 7vw, 52px);
+  margin: 24px 0 32px;
+  overflow-wrap: break-word;
+}
+h2 {
+  font-size: clamp(24px, 7vw, 28px);
+}
+.documents li {
+  background: #ebddc5;
+  border-radius: 24px;
+  padding: clamp(20px, 5vw, 36px);
+  margin-bottom: 24px;
+}
+.meta {
+  color: #474238;
+  font-weight: 600;
+  margin: 8px 0 12px;
+}
+.button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: #a05524;
+  color: #f9f4ed;
+  text-decoration: none;
+}
+.button:hover {
+  background: #8c491a;
+  color: #f9f4ed;
+}
+.button:focus-visible {
+  border-radius: 999px;
+}
+footer {
+  border-top: 1px solid #d9c3a0;
+  color: #474238;
+  font-size: 15px;
+}
