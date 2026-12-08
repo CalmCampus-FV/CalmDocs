@@ -27,7 +27,7 @@ BANNED = [
     r"\bearly\b",
     r"partner|partenaire",
     r"customer|klant",
-    r"[–—]",
+    r"[\u2013\u2014]",
 ]
 REPORTED = [r"daily check-in", r"\blocation", r"seek help", r"help-seeking", r"\bresults\b"]
 
