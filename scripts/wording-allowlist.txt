@@ -1,0 +1,16 @@
+# Phrases that may contain a banned word (see check-wording.py). One exact phrase per line, then " # reason".
+There is no pilot and none is planned. # changes box, says there is no pilot
+does not diagnose or treat # disclaimer, cover and last page
+It does not diagnose or treat any condition # boundaries box
+In the cited studies, insomnia predicted later depression and anxiety # study finding
+Insomnia symptoms at university entry predicted depressive # study finding, Lindsay
+Insomnia at baseline predicted later onset of depression # study finding, Hertenstein
+in first-year students it predicted end-of-year symptoms # study finding
+Prediction at group level in these studies does not mean the signal is accurate for one person # limit of the studies
+more often predictive than single-study models # study finding, Adler
+the number of prompts did not predict compliance # study finding, Wrzus
+Psychological predictors of insomnia, anxiety and depression in university students: Potential prevention targets # reference 11, paper title
+Insomnia as a predictor of mental disorders # reference 12, paper title
+Depression predictions from GPS-based mobility do not generalize well to large demographically heterogeneous samples # reference 18, paper title
+Machine learning for passive mental health symptom prediction # reference 19, paper title
+Early Intervention in Psychiatry # journal name in a reference
