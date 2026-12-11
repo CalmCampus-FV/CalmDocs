@@ -1,12 +1,13 @@
 # CalmDocs
 
-Generated PDFs for CalmCampus, served at [docs.calmcampus.app](https://docs.calmcampus.app/) from their own Vercel project.
+Generated PDFs and the privacy policy of CalmCampus, served at [docs.calmcampus.app](https://docs.calmcampus.app/) from their own Vercel project.
 
 | Document | Address | Version |
 | --- | --- | --- |
 | Evidence dossier | https://docs.calmcampus.app/evidence-dossier.pdf | 1.1, December 2026 |
+| Privacy policy (web page, EN, FR, NL) | https://docs.calmcampus.app/privacy/ | 11 December 2026 |
 
-The dossier moved here from [CalmWeb](https://github.com/CalmCampus-FV/CalmWeb) (the website, calmcampus.app) after CalmWeb PR #86. The website links to the address above.
+The privacy policy moved here from CalmWeb too, and calmcampus.app/privacy/ redirects to it. The dossier moved here from [CalmWeb](https://github.com/CalmCampus-FV/CalmWeb) (the website, calmcampus.app) after CalmWeb PR #86. The website links to the address above.
 
 The research behind the dossier stays in CalmWeb: `research/index.csv` (one row per source), `research/NOTES.md` and `research/research_log.md`. The weekly check that every source still resolves runs there too.
 
@@ -15,7 +16,7 @@ The research behind the dossier stays in CalmWeb: `research/index.csv` (one row 
 | Path | What |
 | --- | --- |
 | `docs/<name>/` | Source of one document: one HTML file, its CSS, fonts and images |
-| `public/` | The site Vercel serves: the built PDFs, the index page in English, French (`fr/`) and Dutch (`nl/`), and its assets |
+| `public/` | The site Vercel serves: the built PDFs, the index page and the privacy policy (`privacy/`) in English, French (`fr/`) and Dutch (`nl/`), and their assets |
 | `archive/` | Old versions, never served. Version 1.0 of the dossier is superseded: never link it |
 | `scripts/build-docs.sh` | Builds every document, then runs the wording check |
 | `scripts/check-wording.py`, `scripts/wording-allowlist.txt` | The wording check and the phrases it allows |
@@ -46,6 +47,12 @@ The build stops when `weasyprint --version` is not the one in `WEASYPRINT_VERSIO
 2. In `docs/evidence-dossier/dossier.html`, change the version in the `<title>`, the version and date on the cover, and the "Changes" box. In `dossier.css`, change the version and date in the page footer.
 3. Change the version and date on the three index pages and in the table above.
 4. Run `scripts/build-docs.sh`, look at every page, and commit the source and the PDF.
+
+## Change the privacy policy
+
+1. Change `public/privacy/index.html`, `public/fr/privacy/index.html` and `public/nl/privacy/index.html` together. The policy must match what the app, the sites, the demos and the forms really do (see AGENTS.md).
+2. Change the date at the top and in the last section of each, on the three index pages and in the table above.
+3. Run `python3 scripts/check-wording.py` and open the pages.
 
 ## Rules
 
