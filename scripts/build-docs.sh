@@ -36,4 +36,4 @@ for dir in docs/*/; do
   pdfs+=("$out/$name.pdf")
 done
 
-python3 scripts/check-wording.py "${pdfs[@]}" public/index.html public/*/index.html
+python3 scripts/check-wording.py "${pdfs[@]}" public/index.html public/*/index.html public/*/*/index.html
