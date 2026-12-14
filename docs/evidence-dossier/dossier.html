@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>CalmCampus evidence dossier, version 1.1</title>
+<title>CalmCampus evidence dossier, version 1.2</title>
 <meta name="description" content="What published research says about the ideas behind CalmCampus: where the evidence is strong, where it is thin, and what is still untested.">
 <link rel="stylesheet" href="dossier.css">
 </head>
@@ -18,7 +18,7 @@
 <p class="cover-sub">What published research says about the ideas behind CalmCampus, a student wellbeing prototype: where the evidence is strong, where it is thin, and what is still untested.</p>
 </div>
 <div class="cover-foot">
-<p><strong>Version</strong> 1.1, December 2026</p>
+<p><strong>Version</strong> 1.2, December 2026</p>
 <p><strong>Sources</strong> 35 studies and reports, each checked against its publisher or repository record</p>
 <p>No study has yet tested CalmCampus itself.</p>
 <p class="disclaimer">We are students, not medical professionals. CalmCampus is a wellness tool, not a medical device, and does not diagnose or treat. If you are struggling, we strongly suggest speaking to a doctor or student support.</p>
@@ -28,7 +28,7 @@
 <section class="new-page">
 <p class="eyebrow">Summary</p>
 <h2>The short version</h2>
-<p class="lead">CalmCampus is a student prototype: an iPhone app with a weekly check-in of at most four quick questions, answered with yes or no or on a scale from 1 to 5. It is designed to also read phone data such as sleep, steps and screen time, which would be processed only on the phone. Reading phone data is planned and is not in the current version. The app shows the person a general picture of how they are doing and, if they want it, points to support that already exists, such as student services or a doctor.</p>
+<p class="lead">CalmCampus is a student prototype: an iPhone app with a weekly check-in of four quick yes or no questions. If the person connects Apple Health, the app also shows a few numbers from it, such as sleep, steps and the moods they log, next to their own usual week. These are read only on the phone, never saved, and never change the check-in result. Reading screen time is planned and is not in the current version. The app shows the person a general picture of how they are doing and, if they want it, points to support that already exists, such as student services or a doctor.</p>
 <div class="summary">
 <div class="box ">
 <p class="label">What we claim</p>
@@ -165,7 +165,7 @@
 <section class="area">
 <p class="eyebrow">Claim area C</p>
 <h2>Sleep and activity are linked to later mental health</h2>
-<p class="lead">Poor sleep and low physical activity tend to come before later depression and anxiety, and improving sleep improves mental health. This is why CalmCampus asks about sleep, and why reading sleep and steps on the phone is planned.</p>
+<p class="lead">Poor sleep and low physical activity tend to come before later depression and anxiety, and improving sleep improves mental health. This is why CalmCampus asks about sleep, and why, if the person connects Apple Health, it shows their sleep and steps next to their own usual week.</p>
 <h3>What the studies found</h3>
 <table class="studies">
 <thead><tr><th>Source</th><th>Design</th><th>What the authors found</th></tr></thead>
@@ -248,7 +248,7 @@
 </table>
 <div class="box sage">
 <p class="label">How this applies to CalmCampus</p>
-<p>StudentLife showed that phone-sensed sleep and conversation relate to students' wellbeing <span class="cite">[16]</span>, and reviews find consistent links for time at home, sleep and activity <span class="cite">[17]</span>. But models that look accurate in small student samples can fall to near chance in larger, more varied groups <span class="cite">[18]</span>. That is one reason CalmCampus would not rely on phone data alone: it asks the person directly, in the weekly check-in, and phone data would only add to the general picture shown back to them. This design choice is consistent with the evidence. It has not been tested. Research EMA studies reach about 79% compliance over roughly a week, often with payment <span class="cite">[20]</span>. A short weekly check-in over a semester is a different situation, and we do not yet know how compliance would hold up.</p>
+<p>StudentLife showed that phone-sensed sleep and conversation relate to students' wellbeing <span class="cite">[16]</span>, and reviews find consistent links for time at home, sleep and activity <span class="cite">[17]</span>. But models that look accurate in small student samples can fall to near chance in larger, more varied groups <span class="cite">[18]</span>. That is one reason CalmCampus does not rely on phone data: it asks the person directly, in the weekly check-in, and Apple Health numbers are only shown next to the person's own usual week, never used for the result. This design choice is consistent with the evidence. It has not been tested. Research EMA studies reach about 79% compliance over roughly a week, often with payment <span class="cite">[20]</span>. A short weekly check-in over a semester is a different situation, and we do not yet know how compliance would hold up.</p>
 </div>
 <div class="box terra">
 <p class="label">Limits</p>
@@ -347,7 +347,7 @@
 </table>
 <div class="box sage">
 <p class="label">How this applies to CalmCampus</p>
-<p>CalmCampus is built so that check-in answers stay on the phone, with no cloud AI and no analytics, and phone data would be processed only there too. That avoids the third-party sharing found in audits of mental health apps <span class="cite">[27, 28]</span>, including apps that US counselling centres recommend to students <span class="cite">[29]</span>. It also fits people's stated wish to control and delete their data <span class="cite">[30]</span>. On-device processing is a design choice, not a research finding. These sources describe the problem; none of them shows that on-device storage increases trust or use.</p>
+<p>CalmCampus is built so that check-in answers stay on the phone, with no cloud AI and no analytics, and Apple Health data is read only there too and never saved. That avoids the third-party sharing found in audits of mental health apps <span class="cite">[27, 28]</span>, including apps that US counselling centres recommend to students <span class="cite">[29]</span>. It also fits people's stated wish to control and delete their data <span class="cite">[30]</span>. On-device processing is a design choice, not a research finding. These sources describe the problem; none of them shows that on-device storage increases trust or use.</p>
 </div>
 <div class="box terra">
 <p class="label">Limits</p>
@@ -429,7 +429,7 @@
 <p>This is what a first test would need to measure, if a university chose to try CalmCampus. No results exist. Design details (sample size, comparison group, measures, ethics approval and pre-registration) would be set out in a separate protocol.</p>
 <ol class="questions">
 <li><strong>Engagement.</strong> What share of students complete the weekly check-in in weeks 1, 4, 8 and 12, and who stops using the app? Does use differ by year of study, gender or faculty?</li>
-<li><strong>Acceptability and trust.</strong> Do students understand that their data stays on the phone? Would this affect whether they let the app read sleep, steps and screen time?</li>
+<li><strong>Acceptability and trust.</strong> Do students understand that their data stays on the phone? Would this affect whether they connect Apple Health, or let the app read screen time once that is added?</li>
 <li><strong>Feasibility of phone data.</strong> What share of students would have enough sleep, step and screen time data to add to a general picture, and how many days of data would that take?</li>
 <li><strong>Agreement between signals.</strong> Would sleep, steps and screen time agree with what students themselves report about their mood, energy and stress?</li>
 <li><strong>Wellbeing.</strong> Does wellbeing, measured with validated questionnaires, change over the semester among users compared with a comparison group?</li>
@@ -530,6 +530,15 @@
 
 <section class="new-page">
 <div class="box sage">
+<p class="label">Changes in version 1.2</p>
+<ul>
+<li>The app now reads data from Apple Health, if the person connects it: sleep, how regular sleep is, steps, the moods they log and, with an Apple Watch, resting heart rate, exercise, time in daylight, mindful minutes and heart rate variability. It reads them only on the phone, never saves them, and never uses them for the check-in result. The summary, areas C, D and F and the open questions now say so instead of describing phone data as planned. Screen time is still planned.</li>
+<li>The check-in is described as it is: four yes or no questions. The scale from 1 to 5 is gone.</li>
+<li>A separate document, the data overview at docs.calmcampus.app/data-overview.pdf, lists what the app uses, where each piece comes from and why.</li>
+<li>The 35 sources, their numbers and their citations are the same as in version 1.1.</li>
+</ul>
+</div>
+<div class="box">
 <p class="label">Changes in version 1.1</p>
 <ul>
 <li>The cover has a new version number and date, and now ends with “what is still untested”.</li>

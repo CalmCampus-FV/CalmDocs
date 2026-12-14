@@ -4,7 +4,7 @@ Generated PDFs and the privacy policy of CalmCampus, served at [docs.calmcampus.
 
 | Document | Address | Version |
 | --- | --- | --- |
-| Evidence dossier | https://docs.calmcampus.app/evidence-dossier.pdf | 1.1, December 2026 |
+| Evidence dossier | https://docs.calmcampus.app/evidence-dossier.pdf | 1.2, December 2026 |
 | Data overview | https://docs.calmcampus.app/data-overview.pdf | 1.0, December 2026 |
 | Privacy policy (web page, EN, FR, NL) | https://docs.calmcampus.app/privacy/ | 11 December 2026 |
 
@@ -18,7 +18,7 @@ The research behind the dossier stays in CalmWeb: `research/index.csv` (one row 
 | --- | --- |
 | `docs/<name>/` | Source of one document: one HTML file, its CSS, fonts and images |
 | `public/` | The site Vercel serves: the built PDFs, the index page and the privacy policy (`privacy/`) in English, French (`fr/`) and Dutch (`nl/`), and their assets |
-| `archive/` | Old versions, never served. Version 1.0 of the dossier is superseded: never link it |
+| `archive/` | Old versions, never served. Versions 1.0 and 1.1 of the dossier are superseded: never link them |
 | `scripts/build-docs.sh` | Builds every document, then runs the wording check |
 | `scripts/check-wording.py`, `scripts/wording-allowlist.txt` | The wording check and the phrases it allows |
 | `WEASYPRINT_VERSION` | The WeasyPrint version everyone uses, CI included |
