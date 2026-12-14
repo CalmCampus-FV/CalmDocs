@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>CalmCampus data overview, version 1.0</title>
+<title>CalmCampus data overview, version 1.1</title>
 <meta name="description" content="What data the CalmCampus iPhone app uses, where each piece comes from, why it is used, and where it is kept.">
 <link rel="stylesheet" href="data-overview.css">
 </head>
@@ -18,7 +18,7 @@
 <p class="cover-sub">What data the CalmCampus iPhone app uses, where each piece comes from, why we use it, and where it is kept.</p>
 </div>
 <div class="cover-foot">
-<p><strong>Version</strong> 1.0, December 2026</p>
+<p><strong>Version</strong> 1.1, December 2026</p>
 <p><strong>Covers</strong> the CalmCampus iPhone app. Our websites, demos and forms are covered by the privacy policy.</p>
 <p>This overview explains our choices. The privacy policy at docs.calmcampus.app/privacy/ is the binding text.</p>
 <p class="disclaimer">We are students, not medical professionals. CalmCampus is a wellness tool, not a medical device, and does not diagnose or treat. If you are struggling, we strongly suggest speaking to a doctor or student support.</p>
@@ -33,7 +33,7 @@
 <div class="box">
 <p class="label">What the app uses</p>
 <ul>
-<li>The answers to the weekly check-in.</li>
+<li>The answers to the weekly check-in, and optional marks of what shaped the week.</li>
 <li>A few settings, such as the language and the country for helplines.</li>
 <li>Optional: eight types of Apple Health data, read only.</li>
 </ul>
@@ -61,11 +61,12 @@
 <section class="area new-page">
 <p class="eyebrow">Part 1</p>
 <h2>What the app stores, and why</h2>
-<p class="lead">The app saves two kinds of data, and only on the iPhone: the weekly answers and a few settings. Each one is there because a screen needs it.</p>
+<p class="lead">The app saves three kinds of data, and only on the iPhone: the weekly answers, optional marks of what shaped the week, and a few settings. Each one is there because a screen needs it.</p>
 <table class="data">
 <thead><tr><th>Data</th><th>From where</th><th>Why we use it</th><th>Kept where, and for how long</th></tr></thead>
 <tbody>
 <tr><td>Weekly check-in answers</td><td>The person, by tapping yes, no or skip on four questions about the past week</td><td>To show the week's result and the past weeks in My weeks. A skipped question is saved as skipped, so it is never counted as no.</td><td>On the iPhone, one entry per question per week, with the question's version and the date. Kept until the person deletes it or the app.</td></tr>
+<tr><td>What shaped the week (optional)</td><td>The person, on an optional step after the four questions: exams or deadlines, feeling ill, travelled, a big social event, or nothing special</td><td>To explain a week that looks different from the usual, in the result, in My weeks and next to the Apple Health numbers. In students, stress rises and sleep falls as exams and deadlines come closer <span class="cite">[1]</span>. Never part of the result.</td><td>On the iPhone, with that week, until deleted. A redo of the week replaces them.</td></tr>
 <tr><td>Language</td><td>The person, in About. If never picked, the iPhone's language is used and nothing is saved.</td><td>To show the app in English, French or Dutch.</td><td>On the iPhone, until deleted.</td></tr>
 <tr><td>Country</td><td>The person, on the welcome screen, in Support or About. If never picked, the iPhone's region is used each time and nothing is saved.</td><td>To show the right emergency number and national helplines.</td><td>On the iPhone, until deleted.</td></tr>
 <tr><td>Institution</td><td>The person, in the Support tab, offered for Belgium, the Netherlands, Luxembourg, Switzerland and France</td><td>To show that institution's student support service in Support and on the result screen.</td><td>On the iPhone, until deleted.</td></tr>
@@ -103,6 +104,7 @@
 <li><strong>Missing days are gaps.</strong> A day without data is left out, never counted as zero, and the bars show a dot for it.</li>
 <li><strong>Neutral words and colours.</strong> Each value reads as lower, about or higher than the usual, with no red, no green and no score.</li>
 <li><strong>Never part of the result.</strong> The check-in result comes from the four answers only.</li>
+<li><strong>With context.</strong> Above the numbers, the app shows how long the days are in the chosen country and how that changed over the four weeks, worked out on the phone from the date and the latitude of the capital, and never saved. Shorter days in autumn often mean less time in daylight. The marks of what shaped the week appear there too.</li>
 </ul>
 </section>
 
@@ -138,7 +140,7 @@
 <p class="eyebrow">Part 4</p>
 <h2>Your controls</h2>
 <ul class="questions">
-<li><strong>Delete my data.</strong> In About, one button removes every answer and setting on the iPhone and switches off the reminder. It cannot be undone. Deleting the app removes them too.</li>
+<li><strong>Delete my data.</strong> In About, one button removes every answer, every mark of what shaped a week and every setting on the iPhone, and switches off the reminder. It cannot be undone. Deleting the app removes them too.</li>
 <li><strong>Apple Health access.</strong> Managed by iOS, in the Health app or in Settings, Privacy and Security, Health. Access can be changed per type at any time. In the app, About can also hide Apple Health from the screen.</li>
 <li><strong>Reminder.</strong> Off until switched on in About; switching it off removes it.</li>
 <li><strong>Questions.</strong> Write to contact@calmcampus.app. Please do not send us anything about your health: we are not a support service.</li>
