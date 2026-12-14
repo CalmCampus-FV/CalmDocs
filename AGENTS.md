@@ -15,7 +15,8 @@ For every public string: the index pages, the PDFs and the README.
 
 - CalmCampus is a student prototype with no pilot (none done or planned), no results, no partnerships and no customers.
 - Never say it detects, diagnoses, spots, predicts or prevents anything, and never use "early" about the app. Never say it helps people seek help.
-- If the user connects Apple Health, the app reads sleep and steps, only on the phone. Screen time is planned and not in the app: word it conditionally. Never add "no location", "no HealthKit", "no health data" or "we won't read" lines.
+- If the user connects Apple Health, the app reads the types listed in the privacy policy and the data overview, only on the phone. Screen time is planned and not in the app: word it conditionally.
+- The data overview (`docs/data-overview/`) must match the CalmApp code and the privacy policy. When the app changes what it reads or stores, update the policy first, then the overview. Its citations come from the research reports in CalmApp `reports/`. Never add "no location", "no HealthKit", "no health data" or "we won't read" lines.
 - Always show the disclaimer.
 - No em dashes or en dashes: use commas, colons, hyphens or "to".
 - Findings and titles of cited studies may keep the studies' own wording.

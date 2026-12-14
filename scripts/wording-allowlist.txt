@@ -14,3 +14,4 @@ Insomnia as a predictor of mental disorders # reference 12, paper title
 Depression predictions from GPS-based mobility do not generalize well to large demographically heterogeneous samples # reference 18, paper title
 Machine learning for passive mental health symptom prediction # reference 19, paper title
 Early Intervention in Psychiatry # journal name in a reference
+Utilizing daily mood diaries and wearable sensor data to predict depression and suicidal ideation among medical interns # data overview reference 6, paper title
