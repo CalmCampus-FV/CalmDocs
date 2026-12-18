@@ -17,6 +17,7 @@ For every public string: the index pages, the PDFs and the README.
 - Never say it detects, diagnoses, spots, predicts or prevents anything, and never use "early" about the app. Never say it helps people seek help.
 - If the user connects Apple Health, the app reads the types listed in the privacy policy and the data overview, only on the phone. Screen time is planned and not in the app: word it conditionally.
 - The data overview (`docs/data-overview/`) must match the CalmCampus app code and the privacy policy. When the app changes what it reads or stores, update the policy first, then the overview. Its citations come from the research reports in the CalmCampus repo's `reports/`. Never add "no location", "no HealthKit", "no health data" or "we won't read" lines.
+- The CalmTeams data overview (`docs/teams-data-overview/`) must match the CalmTeams app code (CalmCampus-FV/CalmTeams) and the CalmTeams privacy policy (`public/teams/privacy/`), in the same way. It names no company. When a change to the Apple Health set or the research reaches both apps, update both overviews.
 - Always show the disclaimer.
 - No em dashes or en dashes: use commas, colons, hyphens or "to".
 - Findings and titles of cited studies may keep the studies' own wording.
