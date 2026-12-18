@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CalmTeams data overview, version 1.0</title>
+<meta name="description" content="What data the CalmTeams iPhone app uses, where each piece comes from, why it is used, where it is kept, and what a company never sees.">
+<link rel="stylesheet" href="teams-data-overview.css">
+</head>
+<body>
+<!-- Source of public/teams-data-overview.pdf. Build: scripts/build-docs.sh. Must match the CalmTeams app code (CalmCampus-FV/CalmTeams) and the CalmTeams privacy policy (public/teams/privacy/). -->
+
+<section class="cover">
+<img class="cover-logo" src="assets/first-sprout-horizontal-color.svg" alt="CalmCampus">
+<div class="cover-text">
+<p class="eyebrow">For people at work, HR teams, works councils and occupational health services</p>
+<h1>CalmTeams data overview</h1>
+<div class="cover-rule"></div>
+<p class="cover-sub">What data the CalmTeams iPhone app uses, where each piece comes from, why we use it, where it is kept, and what a company never sees.</p>
+</div>
+<div class="cover-foot">
+<p><strong>Version</strong> 1.0, December 2026</p>
+<p><strong>Covers</strong> CalmTeams by CalmCampus, the iPhone app for people at work. The student app has its own data overview.</p>
+<p>This overview explains our choices. The CalmTeams privacy policy at docs.calmcampus.app/teams/privacy/ is the binding text.</p>
+<p class="disclaimer">We are students, not medical professionals. CalmTeams is a wellness tool, not a medical device, and does not diagnose or treat. If you are struggling, we strongly suggest speaking to a doctor or the support your company offers.</p>
+</div>
+</section>
+
+<section class="new-page">
+<p class="eyebrow">Summary</p>
+<h2>The short version</h2>
+<p class="lead">CalmTeams is an iPhone app for people at work, made by CalmCampus, a student prototype. It is a weekly check-in of four yes or no questions. A company code, if the person has one, adds that company's support next to the national helplines. If the person chooses, the app also shows a few numbers from Apple Health next to their own usual week. Everything happens on the phone. There is no CalmTeams account and no CalmTeams server, and the app makes no network calls of its own.</p>
+<div class="summary">
+<div class="box">
+<p class="label">What the app uses</p>
+<ul>
+<li>The answers to the weekly check-in, and optional marks of what shaped the week.</li>
+<li>A few settings, such as the language, the country for helplines and the company code.</li>
+<li>Optional: eight types of Apple Health data, read only.</li>
+</ul>
+</div>
+<div class="box sage">
+<p class="label">Where it comes from</p>
+<ul>
+<li>The person types or taps the answers and settings.</li>
+<li>Apple Health holds the health data, recorded by the iPhone, an Apple Watch or another app the person uses.</li>
+<li>Nothing about the person comes from their company or from us. A company only gives us the support contacts the app shows.</li>
+</ul>
+</div>
+<div class="box terra">
+<p class="label">Where it goes</p>
+<ul>
+<li>Answers and settings are saved on the iPhone only.</li>
+<li>Apple Health values are read when shown and never saved.</li>
+<li>Nothing is sent to us, to the company or to anyone else. Delete my data removes it all.</li>
+</ul>
+</div>
+</div>
+<p class="note">Apple Health data never changes the check-in result. The numbers are shown next to the person's own usual week, as plain context.</p>
+</section>
+
+<section class="area new-page">
+<p class="eyebrow">Part 1</p>
+<h2>Your company and CalmTeams</h2>
+<p class="lead">A company that offers CalmTeams to its people gets no data from it. The app has no way to send a company anything, and we make no reports for companies, not even totals or averages across people.</p>
+<table class="data">
+<thead><tr><th>Question</th><th>Answer</th></tr></thead>
+<tbody>
+<tr><td>What does the company code do?</td><td>It only chooses which support the app shows: the company's own support, such as a confidential adviser or an employee assistance programme, next to the national helplines. The codes are built into the app, so checking a code sends nothing anywhere. The code is saved on the iPhone and can be changed or removed in About.</td></tr>
+<tr><td>What if a person has no code?</td><td>The app works the same, with the national helplines only.</td></tr>
+<tr><td>What does a company never receive?</td><td>The answers, the marks of what shaped a week, the result, any Apple Health data, whether the person entered its code, and whether or how often they use CalmTeams.</td></tr>
+<tr><td>What does a company give us?</td><td>The support contacts it wants the app to show for its people, and its written agreement to be listed. That is information about its support services, never about a person.</td></tr>
+<tr><td>What about a work iPhone?</td><td>If a company manages the iPhone, its device management may show which apps are installed. That is outside CalmTeams, and the app still sends nothing to the company.</td></tr>
+<tr><td>What happens when a person contacts support?</td><td>Calling, emailing or opening a support service from the app reaches that service directly, under its own privacy rules. CalmTeams does not tell it that the person came from the app.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section class="area new-page">
+<p class="eyebrow">Part 2</p>
+<h2>What the app stores, and why</h2>
+<p class="lead">The app saves three kinds of data, and only on the iPhone: the weekly answers, optional marks of what shaped the week, and a few settings. Each one is there because a screen needs it.</p>
+<table class="data">
+<thead><tr><th>Data</th><th>From where</th><th>Why we use it</th><th>Kept where, and for how long</th></tr></thead>
+<tbody>
+<tr><td>Weekly check-in answers</td><td>The person, by tapping yes, no or skip on four questions about the past week</td><td>To show the week's result and the past weeks in My weeks. A skipped question is saved as skipped, so it is never counted as no.</td><td>On the iPhone, one entry per question per week, with the question's version and the date. Kept until the person deletes it or the app.</td></tr>
+<tr><td>What shaped the week (optional)</td><td>The person, on an optional step after the four questions: deadlines or a busy period, feeling ill, travelled, a big social event, or nothing special</td><td>To explain a week that looks different from the usual, in the result, in My weeks and next to the Apple Health numbers. In a study of students, stress rose and sleep fell as exams and deadlines came closer <span class="cite">[1]</span>. Never part of the result.</td><td>On the iPhone, with that week, until deleted. A redo of the week replaces them.</td></tr>
+<tr><td>Language</td><td>The person, in About. If never picked, the iPhone's language is used and nothing is saved.</td><td>To show the app in English, French or Dutch.</td><td>On the iPhone, until deleted.</td></tr>
+<tr><td>Country</td><td>The person, on the welcome screen, in Support or About. If never picked, the iPhone's region is used each time and nothing is saved.</td><td>To show the right emergency number and national helplines.</td><td>On the iPhone, until deleted.</td></tr>
+<tr><td>Company code</td><td>The person, on the first screen or later in About. Optional.</td><td>To show that company's support in Support and on the result screen. Unknown codes are not saved.</td><td>On the iPhone, until changed, removed or deleted.</td></tr>
+<tr><td>Weekly reminder on or off</td><td>The person, in About. Off until switched on.</td><td>To schedule a local notification on Sunday at 18:00. No server is involved.</td><td>On the iPhone, until deleted.</td></tr>
+<tr><td>Apple Health choice</td><td>The person, by tapping Connect Apple Health or Not now</td><td>To know whether to read and show Apple Health. Only the choice is saved, never a Health value.</td><td>On the iPhone, until deleted. Access itself is managed by iOS.</td></tr>
+<tr><td>Welcome screen seen</td><td>Set by the app after the welcome screen</td><td>So the welcome screen does not come back each time.</td><td>On the iPhone. Kept after Delete my data, so the welcome screen does not return.</td></tr>
+</tbody>
+</table>
+<p class="note">Like any app data, these can be part of the person's own iPhone backup, in iCloud or on a computer, if backups are on. That backup belongs to the person, and CalmTeams never receives a copy. On a work iPhone, the company's backup settings may apply. The app does not sync with iCloud.</p>
+</section>
+
+<section class="area new-page">
+<p class="eyebrow">Part 3</p>
+<h2>What the app reads from Apple Health, and why</h2>
+<p class="lead">Apple Health is optional. Nothing is read until the person taps Connect Apple Health and allows access on the iOS permission screen, where they can allow some types and not others. The app reads only, never writes, and reads the past four weeks each time it shows the numbers. The values stay in memory and are read again next time.</p>
+<p>We chose the types with the best evidence for students, the best measurement quality, or the most direct link to mood. The research behind these choices is summarised in Part 4. Apple also requires an app to read only the types it shows, so every type below has its own line on screen.</p>
+<table class="data">
+<thead><tr><th>Shown on screen</th><th>Recorded by</th><th>Why we use it</th><th>How it is shown</th></tr></thead>
+<tbody>
+<tr><td>Sleep</td><td>Apple Watch, or another sleep app or device the person uses. Only time asleep is counted, not time in bed.</td><td>Sleep has the deepest evidence in students: shorter sleep than usual went with worse mood the next day <span class="cite">[2]</span>.</td><td>Hours and minutes a night. No sleep stages and no score.</td></tr>
+<tr><td>Sleep regularity</td><td>Worked out on the phone from the same sleep data. Nothing new is read or saved.</td><td>How regular sleep is relates to mood and grades about as much as how long it is, and is a separate thing <span class="cite">[3, 4]</span>.</td><td>How far the middle of the night moved from one night to the next, in minutes. Afternoon naps are left out.</td></tr>
+<tr><td>Steps</td><td>The iPhone itself, or an Apple Watch</td><td>The most accurate activity measure <span class="cite">[8]</span> and the one with the most evidence: more steps went with fewer depressive symptoms <span class="cite">[5]</span>.</td><td>Steps a day.</td></tr>
+<tr><td>State of Mind</td><td>The person, when they log a mood in the Health app or on an Apple Watch (iOS 18 or later)</td><td>A person's own mood entries carry more information than sensor data <span class="cite">[6]</span>.</td><td>The mood the person logged most, in words, next to their usual.</td></tr>
+<tr><td>Resting heart rate</td><td>Apple Watch or another wearable</td><td>The most accurate heart measure on a watch, with almost no bias against a chest strap <span class="cite">[7]</span>.</td><td>Beats a minute, as a weekly average.</td></tr>
+<tr><td>Exercise minutes</td><td>Apple Watch</td><td>A plain measure of active time, kept as context.</td><td>Minutes a day.</td></tr>
+<tr><td>Time in daylight</td><td>Apple Watch</td><td>Daylight shapes sleep timing; irregular sleepers got less daytime light <span class="cite">[3]</span>. Shown as context next to sleep.</td><td>Minutes a day. It falls every autumn because of the season.</td></tr>
+<tr><td>Mindful minutes</td><td>The Breathe or Mindfulness app, or another app</td><td>A habit the person chose, shown as practice, not as a measure of wellbeing.</td><td>Minutes on days with a session.</td></tr>
+<tr><td>Heart rate variability</td><td>Apple Watch</td><td>Useful as a trend only: a single reading can be off by about 29% <span class="cite">[7]</span>. Shown last for that reason.</td><td>Milliseconds, as a weekly average.</td></tr>
+</tbody>
+</table>
+<h3>How the numbers are shown</h3>
+<ul class="questions">
+<li><strong>Against the person's own usual.</strong> The daily average of the past 7 full days is shown next to the daily average of the 21 days before. Comparing people with themselves works better than comparing them with others, because people differ so much <span class="cite">[1, 9]</span>.</li>
+<li><strong>Only with enough days.</strong> A value needs at least 4 days with data in the past week, and a comparison needs at least 7 days in the usual. Otherwise the app says there are not enough days yet.</li>
+<li><strong>Missing days are gaps.</strong> A day without data is left out, never counted as zero, and the bars show a dot for it.</li>
+<li><strong>Neutral words and colours.</strong> Each value reads as lower, about or higher than the usual, with no red, no green and no score.</li>
+<li><strong>Never part of the result.</strong> The check-in result comes from the four answers only.</li>
+<li><strong>With context.</strong> Above the numbers, the app shows how long the days are in the chosen country and how that changed over the four weeks, worked out on the phone from the date and the latitude of the capital, and never saved. Shorter days in autumn often mean less time in daylight. The marks of what shaped the week appear there too.</li>
+</ul>
+</section>
+
+<section class="area new-page">
+<p class="eyebrow">Part 4</p>
+<h2>Why these types and not others</h2>
+<p class="lead">CalmTeams reads the same types as the CalmCampus student app, chosen in December 2026 after comparing the published research with what the app showed. The links between phone or watch data and wellbeing are real but small, so we kept fewer, sturdier signals and stopped reading four types that the first test versions read.</p>
+<p>Most of this research was done with students and medical interns. We have not yet reviewed research on other workers.</p>
+<h3>What the research says</h3>
+<ul class="questions">
+<li><strong>Effects are small.</strong> In StudentLife, 48 students followed for a term, sleep measured by the phone correlated with depression scores at about r = -0.36 <span class="cite">[1]</span>. Models built on one group of students did not carry over to the next <span class="cite">[9]</span>.</li>
+<li><strong>Change from a person's usual is the clearest signal.</strong> Among medical interns, a night of shorter sleep than usual went with worse mood the next day, more steps went with slightly better mood the same day, and nights far from the usual sleep timing went with worse mood <span class="cite">[2]</span>.</li>
+<li><strong>Regularity matters as well as length.</strong> In 61 students, a sleep regularity score was linked to grades (r = 0.37) and was unrelated to sleep length (r = 0.05) <span class="cite">[3]</span>. In 2,115 interns, day-to-day variability in sleep mattered about as much as average sleep <span class="cite">[4]</span>.</li>
+<li><strong>The person's own words count most.</strong> In interns, adding wearable sleep and step data barely improved models of depression, while a daily mood rating improved them clearly <span class="cite">[6]</span>. That is why the check-in answers come first and Health data stays context.</li>
+</ul>
+<h3>What we stopped reading</h3>
+<table class="studies">
+<thead><tr><th>Type</th><th>Recorded by</th><th>Why we stopped</th></tr></thead>
+<tbody>
+<tr><td>Walking and running distance</td><td>The iPhone or an Apple Watch</td><td>On an iPhone it is worked out from steps, so it repeats them.</td></tr>
+<tr><td>Active energy</td><td>An Apple Watch, or estimated by the iPhone</td><td>The least accurate value a watch gives: about 28% error, against about 8% for steps <span class="cite">[8]</span>.</td></tr>
+<tr><td>Heart rate (all day)</td><td>Apple Watch or another wearable</td><td>It mostly reflects how active the day was. Resting heart rate keeps the useful part.</td></tr>
+<tr><td>Respiratory rate</td><td>Apple Watch, during sleep</td><td>No study we found links it to student stress. It mostly changes with illness, and Apple presents it as an overnight vital sign <span class="cite">[10]</span>.</td></tr>
+</tbody>
+</table>
+<p>We also chose not to read wrist temperature, blood oxygen or cardio fitness: they mostly change with illness, the menstrual cycle or over months, not with how a week went.</p>
+<h3>Screen time</h3>
+<p>Reading screen time is planned and is not in the current version. If it is added, it would be shown on the phone in the same way, and we would update this overview and the privacy policy first.</p>
+</section>
+
+<section class="area new-page">
+<p class="eyebrow">Part 5</p>
+<h2>Your controls</h2>
+<ul class="questions">
+<li><strong>Delete my data.</strong> In About, one button removes every answer, every mark of what shaped a week and every setting on the iPhone, the company code included, and switches off the reminder. It cannot be undone. Deleting the app removes them too.</li>
+<li><strong>Apple Health access.</strong> Managed by iOS, in the Health app or in Settings, Privacy and Security, Health. Access can be changed per type at any time. In the app, About can also hide Apple Health from the screen.</li>
+<li><strong>Company code.</strong> Change or remove it in About at any time.</li>
+<li><strong>Reminder.</strong> Off until switched on in About; switching it off removes it.</li>
+<li><strong>Questions.</strong> Write to contact@calmcampus.app. Please do not send us anything about your health: we are not a support service.</li>
+</ul>
+<h3>Before anything changes</h3>
+<p>Any new type of data is added to the privacy policy, in English, French and Dutch, before the app reads or stores it, and then to this overview.</p>
+<h3>Our websites</h3>
+<p>CalmTeams has no website of its own. Our websites, demos and forms are covered by the CalmCampus privacy policy at docs.calmcampus.app/privacy/.</p>
+</section>
+
+<section class="area new-page">
+<p class="eyebrow">References</p>
+<h2>Reference list</h2>
+<ol class="refs">
+<li>Wang, R., Chen, F., Chen, Z., Li, T., Harari, G., Tignor, S., Zhou, X., Ben-Zeev, D., &amp; Campbell, A. T. (2014). StudentLife: Assessing mental health, academic performance and behavioral trends of college students using smartphones. In <em>Proceedings of the 2014 ACM International Joint Conference on Pervasive and Ubiquitous Computing (UbiComp '14)</em> (pp. 3 to 14). ACM. <a href="https://doi.org/10.1145/2632048.2632054">https://doi.org/10.1145/2632048.2632054</a></li>
+<li>Kalmbach, D. A., Fang, Y., Arnedt, J. T., Cochran, A. L., Deldin, P. J., Kaplin, A. I., &amp; Sen, S. (2018). Effects of sleep, physical activity, and shift work on daily mood: A prospective mobile monitoring study of medical interns. <em>Journal of General Internal Medicine</em>, 33(6), 914 to 920. <a href="https://doi.org/10.1007/s11606-018-4373-2">https://doi.org/10.1007/s11606-018-4373-2</a></li>
+<li>Phillips, A. J. K., Clerx, W. M., O'Brien, C. S., Sano, A., Barger, L. K., Picard, R. W., Lockley, S. W., Klerman, E. B., &amp; Czeisler, C. A. (2017). Irregular sleep/wake patterns are associated with poorer academic performance and delayed circadian and sleep/wake timing. <em>Scientific Reports</em>, 7, 3216. <a href="https://doi.org/10.1038/s41598-017-03171-4">https://doi.org/10.1038/s41598-017-03171-4</a></li>
+<li>Fang, Y., Forger, D. B., Frank, E., Sen, S., &amp; Goldstein, C. (2021). Day-to-day variability in sleep parameters and depression risk: A prospective cohort study of training physicians. <em>npj Digital Medicine</em>, 4, 28. <a href="https://doi.org/10.1038/s41746-021-00400-z">https://doi.org/10.1038/s41746-021-00400-z</a></li>
+<li>Bizzozero-Peroni, B., Díaz-Goñi, V., Jiménez-López, E., Rodríguez-Gutiérrez, E., Sequí-Domínguez, I., Núñez de Arenas-Arroyo, S., et al. (2024). Daily step count and depression in adults: A systematic review and meta-analysis. <em>JAMA Network Open</em>, 7(12), e2451208. <a href="https://doi.org/10.1001/jamanetworkopen.2024.51208">https://doi.org/10.1001/jamanetworkopen.2024.51208</a></li>
+<li>Horwitz, A., Czyz, E., Al-Dajani, N., Dempsey, W., Zhao, Z., Nahum-Shani, I., et al. (2022). Utilizing daily mood diaries and wearable sensor data to predict depression and suicidal ideation among medical interns. <em>Journal of Affective Disorders</em>, 313, 1 to 7. <a href="https://doi.org/10.1016/j.jad.2022.06.064">https://doi.org/10.1016/j.jad.2022.06.064</a></li>
+<li>O'Grady, B., Lambe, R., Baldwin, M., Acheson, T., &amp; Doherty, C. (2024). The validity of Apple Watch Series 9 and Ultra 2 for serial measurements of heart rate variability and resting heart rate. <em>Sensors</em>, 24(19), 6220. <a href="https://doi.org/10.3390/s24196220">https://doi.org/10.3390/s24196220</a></li>
+<li>University of Mississippi (2025). Apple Watch accuracy study: summary of a meta-analysis of 56 Apple Watch validation studies. <a href="https://olemiss.edu/news/2025/06/apple-watch-accuracy-study/index.html">https://olemiss.edu/news/2025/06/apple-watch-accuracy-study/index.html</a></li>
+<li>Xu, X., Liu, X., Zhang, H., Wang, W., Nepal, S., Sefidgar, Y., et al. (2022). GLOBEM: Cross-dataset generalization of longitudinal human behavior modeling. <em>Proceedings of the ACM on Interactive, Mobile, Wearable and Ubiquitous Technologies</em>, 6(4), 190. <a href="https://doi.org/10.1145/3569485">https://doi.org/10.1145/3569485</a></li>
+<li>Apple (2026). Track your overnight and daytime vitals with Apple Watch. Apple Support. <a href="https://support.apple.com/120142">https://support.apple.com/120142</a></li>
+</ol>
+<p class="disclaimer-end">CalmTeams is made by CalmCampus, a student project by Florian Braùn and Hélène David, in Leuven, Belgium. We are students, not medical professionals. CalmTeams does not diagnose or treat. If you are struggling, please speak to a doctor or the support your company offers.</p>
+</section>
+</body>
+</html>
