@@ -7,7 +7,7 @@ Generated PDFs and the privacy policy of CalmCampus, served at [docs.calmcampus.
 | Evidence dossier | https://docs.calmcampus.app/evidence-dossier.pdf | 1.2, December 2026 |
 | Data overview | https://docs.calmcampus.app/data-overview.pdf | 1.1, December 2026 |
 | Privacy policy (web page, EN, FR, NL) | https://docs.calmcampus.app/privacy/ | 23 December 2026 |
-| CalmTeams privacy policy (web page, EN, FR, NL) | https://docs.calmcampus.app/teams/privacy/ | 15 December 2026 |
+| CalmTeams privacy policy (web page, EN, FR, NL) | https://docs.calmcampus.app/teams/privacy/ | 24 December 2026 |
 | CalmTeams data overview | https://docs.calmcampus.app/teams-data-overview.pdf | 1.0, December 2026 |
 
 The privacy policy moved here from CalmWeb too, and calmcampus.app/privacy/ redirects to it. The dossier moved here from [CalmWeb](https://github.com/CalmCampus-FV/CalmWeb) (the website, calmcampus.app) after CalmWeb PR #86. The website links to the address above.
