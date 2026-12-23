@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """Checks the wording of built PDFs and HTML pages against the rules in AGENTS.md. No network.
 
-Usage: scripts/check-wording.py FILE...   (.pdf or .html; default: everything in public/)
+Usage: scripts/check-wording.py [--pdf-dir DIR] FILE...   (.pdf or .html; default: everything in public/)
+
+Every FILE must lie inside this repository, or be a .pdf inside DIR (where build-docs.sh wrote it).
 
 A banned word fails the check, unless it lies inside a phrase of scripts/wording-allowlist.txt that
 occurs in the same document. Some other words are only reported, to be read by a person.
 """
+import argparse
 import html
 import re
 import subprocess
@@ -35,13 +38,28 @@ INLINE_TAG = re.compile(r"</?(?:a|abbr|b|em|i|small|span|strong|sub|sup)\b[^>]*>
 TEXT_ATTRIBUTE = re.compile(r"""\b(?:content|alt|title|aria-label)\s*=\s*(?:"([^"]*)"|'([^']*)')""", re.I)
 
 
+def checked_path(arg, pdf_dir):
+    """The resolved path of a file to check: a .pdf or .html inside the repository, or a .pdf inside pdf_dir."""
+    path = Path(arg).resolve()
+    if path.suffix not in (".pdf", ".html"):
+        sys.exit(f"error: {arg} is not a .pdf or .html file")
+    inside_repo = path.is_relative_to(ROOT)
+    inside_pdf_dir = pdf_dir is not None and path.suffix == ".pdf" and path.is_relative_to(pdf_dir)
+    if not (inside_repo or inside_pdf_dir):
+        where = f"{ROOT}" + (f" or, for a .pdf, {pdf_dir}" if pdf_dir else "")
+        sys.exit(f"error: {arg} is outside {where}")
+    if not path.is_file():
+        sys.exit(f"error: {arg} is not a file")
+    return path
+
+
 def pages_of(path):
     """The text of a file as a list of (label, text)."""
     if path.suffix == ".pdf":
         run = lambda *cmd: subprocess.run(cmd, check=True, capture_output=True, encoding="utf-8").stdout
         pages = run("pdftotext", "-raw", "-enc", "UTF-8", str(path), "-").split("\f")
         info = run("pdfinfo", "-enc", "UTF-8", str(path))
-        meta = re.findall(r"^(?:Title|Subject|Keywords|Author):\s*(.*)$", info, re.M)
+        meta = re.findall(r"^(?:Title|Subject|Keywords|Author):[ \t]*([^\n]*)$", info, re.M)
         labelled = [(f"page {n}", text) for n, text in enumerate(pages, 1) if text.strip()]
         if not labelled:
             sys.exit(f"error: no text in {path}")
@@ -71,17 +89,27 @@ def sentence(text, start, end):
 
 
 def main():
-    files = [Path(a) for a in sys.argv[1:]] or sorted(
+    parser = argparse.ArgumentParser(description="Checks the wording of built PDFs and HTML pages.")
+    parser.add_argument("--pdf-dir", help="the folder build-docs.sh wrote the PDFs to, which may be outside the repository")
+    parser.add_argument("files", nargs="*", metavar="FILE", help=".pdf or .html (default: everything in public/)")
+    args = parser.parse_args()
+    pdf_dir = None
+    if args.pdf_dir is not None:
+        pdf_dir = Path(args.pdf_dir).resolve()
+        if not pdf_dir.is_dir():
+            sys.exit(f"error: --pdf-dir {args.pdf_dir} is not a folder")
+    shown = [Path(a) for a in args.files] or sorted(
         p for p in (ROOT / "public").rglob("*") if p.suffix in (".pdf", ".html")
     )
+    files = [(path, checked_path(path, pdf_dir)) for path in shown]
     lines = ALLOWLIST.read_text(encoding="utf-8").splitlines()
     phrases = [line.split(" #")[0].strip() for line in lines if line.strip() and not line.startswith("#")]
     allowlist = {p: phrase_pattern(p) for p in phrases}
     used, failures = set(), 0
 
-    for path in files:
+    for path, resolved in files:
         text, starts, labels = "", [], []
-        for label, page in pages_of(path):
+        for label, page in pages_of(resolved):
             starts.append(len(text))
             labels.append(label)
             text += normalise(page) + " "

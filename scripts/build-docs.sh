@@ -15,18 +15,19 @@ fail() {
 
 # Another WeasyPrint version can lay out pages differently, so every machine uses the same one.
 want="$(tr -d '[:space:]' < WEASYPRINT_VERSION)"
-[ "${want%%.*}" -ge 70 ] || fail "WEASYPRINT_VERSION is $want, but the documents need 70 or later"
+# Digits only, read in base 10: inside [[ ]], -ge evaluates its operands as arithmetic expressions.
+[[ "$want" =~ ^[0-9]+(\.[0-9]+)*$ && "10#${want%%.*}" -ge 70 ]] || fail "WEASYPRINT_VERSION is $want, but the documents need 70 or later"
 command -v weasyprint >/dev/null || fail "weasyprint not found: brew install weasyprint, or pip install \"weasyprint==$want\""
 command -v pdftotext >/dev/null || fail "pdftotext not found: brew install poppler, or apt-get install poppler-utils"
 have="$(weasyprint --version | awk '{print $NF}')"
-[ "$have" = "$want" ] || fail "WeasyPrint is $have, WEASYPRINT_VERSION says $want"
+[[ "$have" == "$want" ]] || fail "WeasyPrint is $have, WEASYPRINT_VERSION says $want"
 
 dashes=$'\xe2\x80\x93|\xe2\x80\x94|&[mn]dash;' # U+2013, U+2014 and their entities
 pdfs=()
 for dir in docs/*/; do
   name="$(basename "$dir")"
   sources=("$dir"*.html)
-  [ "${#sources[@]}" -eq 1 ] && [ -f "${sources[0]}" ] || fail "$dir must hold exactly one .html file"
+  [[ "${#sources[@]}" -eq 1 && -f "${sources[0]}" ]] || fail "$dir must hold exactly one .html file"
   # No em or en dashes in a source (commas, colons, hyphens or "to" instead).
   if grep -rnE --include='*.html' --include='*.css' "$dashes" "$dir"; then
     fail "em or en dash in $dir"
@@ -36,4 +37,4 @@ for dir in docs/*/; do
   pdfs+=("$out/$name.pdf")
 done
 
-python3 scripts/check-wording.py "${pdfs[@]}" public/index.html public/*/index.html public/*/*/index.html
+python3 scripts/check-wording.py --pdf-dir "$out" "${pdfs[@]}" public/index.html public/*/index.html public/*/*/index.html
