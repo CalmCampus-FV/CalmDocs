@@ -59,7 +59,8 @@ def pages_of(path):
         run = lambda *cmd: subprocess.run(cmd, check=True, capture_output=True, encoding="utf-8").stdout
         pages = run("pdftotext", "-raw", "-enc", "UTF-8", str(path), "-").split("\f")
         info = run("pdfinfo", "-enc", "UTF-8", str(path))
-        meta = re.findall(r"^(?:Title|Subject|Keywords|Author):[ \t]*([^\n]*)$", info, re.M)
+        # One greedy capture, then drop the leading blanks: no overlapping quantifiers to backtrack over.
+        meta = [m.lstrip(" \t") for m in re.findall(r"^(?:Title|Subject|Keywords|Author):(.*)$", info, re.M)]
         labelled = [(f"page {n}", text) for n, text in enumerate(pages, 1) if text.strip()]
         if not labelled:
             sys.exit(f"error: no text in {path}")
